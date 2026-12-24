@@ -1,3 +1,5 @@
+> **Note :** rapport d'origine, conservé tel quel. Sa comparaison entre LSTM et Prophet (section 4.2) n'est pas valable : les deux modèles n'étaient pas évalués sur la même période ni le même horizon. Voir le [README](../README.md#results).
+
 Energy Forecasting & Anomaly Detection in Household Power Consumption
 Assia Bouamir – Master AI Project
 1. Introduction
@@ -114,10 +116,3 @@ Facebook Prophet documentation
 PyOD library
 
 Merci pour ton attention ! N’hésite pas si tu souhaites des détails supplémentaires ou un déploiement sur le Cloud.
-
-
-
-
-
-
-

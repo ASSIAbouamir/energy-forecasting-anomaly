@@ -4,6 +4,7 @@ import pandas as pd
 from pyod.models.iforest import IForest
 from sklearn.preprocessing import StandardScaler
 
+
 class AnomalyDetector:
     """
     Détecteur d'anomalies basé sur IsolationForest (pyod).
@@ -33,8 +34,7 @@ class AnomalyDetector:
         X = self.scaler.fit_transform(df[features])
 
         # 2) IsolationForest
-        self.model = IForest(contamination=self.contamination,
-                             random_state=self.random_state)
+        self.model = IForest(contamination=self.contamination, random_state=self.random_state)
         self.model.fit(X)
 
     def predict(self, df: pd.DataFrame, features: list) -> pd.DataFrame:
@@ -54,12 +54,12 @@ class AnomalyDetector:
         X = self.scaler.transform(df[features])
         # pyod IForest.predict: 0 = inlier, 1 = outlier
         df_out = df.copy()
-        df_out['anomaly'] = self.model.predict(X)
+        df_out["anomaly"] = self.model.predict(X)
         return df_out
 
     def decision_scores(self, df: pd.DataFrame, features: list) -> pd.DataFrame:
         """
-        Retourne les scores de décision (plus petit = plus anormal).
+        Retourne les scores de décision (plus grand = plus anormal, convention PyOD).
 
         Args:
           df: DataFrame à tester
@@ -74,5 +74,5 @@ class AnomalyDetector:
         X = self.scaler.transform(df[features])
         scores = self.model.decision_function(X)
         df_out = df.copy()
-        df_out['anomaly_score'] = scores
+        df_out["anomaly_score"] = scores
         return df_out
