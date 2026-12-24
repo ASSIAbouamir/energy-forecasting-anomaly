@@ -73,3 +73,6 @@ Une interface simple et interactive permet :
 
 🧠 _N'hésitez pas à me contacter si vous souhaitez en savoir plus ou discuter IA !_
 
+## Licence
+
+[MIT](LICENSE)
